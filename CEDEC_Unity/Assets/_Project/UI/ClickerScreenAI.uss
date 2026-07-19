@@ -1,0 +1,263 @@
+/* おにぎりクリッカー メイン画面（AIワークフロー版）
+   Figmaデザイン（M PLUS Rounded 1c / 縁日ポップ）をUXML/USSへ翻訳したもの。
+   トークンはカスタムプロパティで定義。box-shadow/blur/gradientは使わず明度差＋縁取りで立体表現。 */
+
+:root {
+    --c-bg: #fff7e6;          /* 画面背景（クリーム） */
+    --c-shop-bg: #f2d9a8;     /* ショップ地（砂色） */
+    --c-border: #e3b877;      /* 木札風の縁 */
+    --c-primary: #e8552d;     /* 朱（皿・購入ボタン） */
+    --c-primary-rim: #8c2d0f; /* 皿の濃い縁 */
+    --c-buy-rim: #b83d1a;     /* 購入ボタンの濃い縁 */
+    --c-card: #fffdf6;        /* ショップ行カード地 */
+    --c-text: #8a3b1e;        /* 主要文字（濃茶） */
+    --c-subtext: #a9743f;     /* 弱い文字 */
+    --c-cost: #c0492a;        /* コスト数値 */
+    --c-disabled-bg: #d9ccba; /* 無効ボタン地 */
+    --c-disabled-fg: #a99070; /* 無効ボタン文字・縁 */
+}
+
+/* ---- ルート ---- */
+.screen-root {
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    background-color: var(--c-bg);
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Bold.ttf");
+    color: var(--c-text);
+}
+
+/* ---- 左: クリッカー ---- */
+.clicker-pane {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 48px;
+}
+
+.counter-display {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.onigiri-count {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Black.ttf");
+    font-size: 52px;
+    color: var(--c-text);
+    -unity-text-align: middle-center;
+    letter-spacing: -0.5px;
+}
+
+.rate-label {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Bold.ttf");
+    font-size: 22px;
+    color: var(--c-subtext);
+    -unity-text-align: middle-center;
+    margin-top: 4px;
+}
+
+/* 主役: 大きな朱色の皿に載った大きなおにぎり
+   皿＝ボタン（固定）／おにぎり＝ベクター図形の子（押下時これだけ弾む）を重ねる */
+.plate-stage {
+    width: 700px;
+    height: 700px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 皿（クリック対象のボタン。絵文字は使わず単色朱＋濃縁で立体表現） */
+.onigiri-button {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 700px;
+    height: 700px;
+    border-radius: 350px;
+    background-color: var(--c-primary);
+    background-image: none;
+    border-width: 16px;
+    border-color: var(--c-primary-rim);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.1s ease-out;
+}
+
+.onigiri-button:hover {
+    background-color: #ef603a;
+}
+
+/* おにぎり（絵文字。押下でこれだけ弾む＝皿とは分離した子要素） */
+.onigiri-glyph {
+    font-size: 360px;
+    -unity-text-align: middle-center;
+    transition: scale 0.09s ease-out;
+}
+
+/* エフェクト層（+1・米粒を載せる。クリックは透過） */
+.fx-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.plus-one {
+    position: absolute;
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Black.ttf");
+    font-size: 56px;
+    color: var(--c-primary);
+    -unity-text-align: middle-center;
+}
+
+.rice-grain {
+    position: absolute;
+    width: 18px;
+    height: 26px;
+    background-color: #fffdf3;
+    border-color: #e7dcc2;
+    border-width: 2px;
+    border-radius: 9px;
+}
+
+/* ---- 右: ショップ ---- */
+.shop-pane {
+    width: 640px;
+    background-color: var(--c-shop-bg);
+    border-left-width: 5px;
+    border-left-color: var(--c-border);
+    flex-direction: column;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: 37px;
+    padding-right: 32px;
+}
+
+.shop-header {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom-width: 4px;
+    border-bottom-color: var(--c-border);
+}
+
+.shop-header-icon {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Black.ttf");
+    font-size: 32px;
+    color: var(--c-text);
+    margin-right: 12px;
+}
+
+.shop-title {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Black.ttf");
+    font-size: 36px;
+    color: var(--c-text);
+    letter-spacing: 2px;
+}
+
+.shop-list {
+    flex-direction: column;
+}
+
+/* ---- ショップ行（C#が動的生成。クラス契約を維持しつつ拡張） ---- */
+.shop-row {
+    flex-direction: row;
+    align-items: center;
+    height: 96px;
+    background-color: var(--c-card);
+    border-radius: 12px;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 5px;
+    border-color: var(--c-border);
+    padding-left: 27px;
+    padding-right: 27px;
+    margin-bottom: 16px;
+    transition: background-color 0.18s ease-out, scale 0.18s ease-out, border-color 0.18s ease-out;
+}
+
+/* 購入成功時に一瞬光って弾む */
+.shop-row-flash {
+    background-color: #fff4d6;
+    border-color: #f2b24a;
+    scale: 1.03;
+}
+
+.shop-name-group {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.shop-icon {
+    font-size: 36px;
+    -unity-text-align: middle-center;
+    margin-right: 14px;
+}
+
+.shop-name {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    font-size: 22px;
+    color: var(--c-text);
+}
+
+.shop-stats {
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 130px;
+    margin-right: 16px;
+}
+
+.shop-owned {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Bold.ttf");
+    font-size: 16px;
+    color: var(--c-subtext);
+}
+
+.shop-cost {
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-Black.ttf");
+    font-size: 22px;
+    color: var(--c-cost);
+    margin-top: 2px;
+}
+
+.shop-buy {
+    width: 100px;
+    height: 57px;
+    border-radius: 8px;
+    background-color: var(--c-primary);
+    background-image: none;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 5px;
+    border-color: var(--c-buy-rim);
+    -unity-font-definition: url("../Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    font-size: 18px;
+    color: #ffffff;
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
+    transition: scale 0.08s ease-out;
+}
+
+.shop-buy:hover {
+    background-color: #ef603a;
+}
+
+.shop-buy:active {
+    scale: 0.95;
+}
+
+/* 購入不可（C#が SetEnabled(false)）: 明るいベージュにグレーアウト */
+.shop-buy:disabled {
+    opacity: 1;
+    background-color: var(--c-disabled-bg);
+    border-color: var(--c-disabled-fg);
+    color: var(--c-disabled-fg);
+}

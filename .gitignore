@@ -1,0 +1,13 @@
+# Unity生成物
+CEDEC_Unity/[Ll]ibrary/
+CEDEC_Unity/[Tt]emp/
+CEDEC_Unity/[Oo]bj/
+CEDEC_Unity/[Bb]uild/
+CEDEC_Unity/[Bb]uilds/
+CEDEC_Unity/[Ll]ogs/
+CEDEC_Unity/[Uu]ser[Ss]ettings/
+CEDEC_Unity/[Mm]emoryCaptures/
+CEDEC_Unity/[Rr]ecordings/
+*.csproj
+*.sln
+.DS_Store

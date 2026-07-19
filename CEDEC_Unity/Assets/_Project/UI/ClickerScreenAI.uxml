@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="ClickerScreenAI.uss" />
+    <ui:VisualElement name="screen-root" class="screen-root">
+        <ui:VisualElement name="clicker-pane" class="clicker-pane">
+            <ui:VisualElement name="counter-display" class="counter-display">
+                <ui:Label name="onigiri-count" text="🍙 おにぎり: 1.2K" class="onigiri-count" />
+                <ui:Label name="rate-label" text="毎秒 4 個" class="rate-label" />
+            </ui:VisualElement>
+            <ui:VisualElement name="plate-stage" class="plate-stage">
+                <ui:Button name="onigiri-button" text="" class="onigiri-button" />
+                <ui:Label name="onigiri-glyph" text="🍙" class="onigiri-glyph" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="fx-layer" class="fx-layer" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="shop-pane" class="shop-pane">
+            <ui:VisualElement name="shop-header" class="shop-header">
+                <ui:Label text="🏪" class="shop-header-icon" />
+                <ui:Label name="shop-title" text="ショップ" class="shop-title" />
+            </ui:VisualElement>
+            <ui:VisualElement name="shop-list" class="shop-list" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

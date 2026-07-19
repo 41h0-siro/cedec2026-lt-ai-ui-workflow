@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/ClickerScreen.uss?fileID=7433441132597879392&amp;guid=e042a8fb8f68d4520818d609a7c2d2e9&amp;type=3#ClickerScreen"/>
+    <ui:VisualElement name="screen-root" class="screen-root">
+        <ui:VisualElement name="clicker-pane" class="clicker-pane">
+            <ui:Label name="onigiri-count" text="おにぎり: 0" class="onigiri-count" style="color: rgb(255, 255, 255);"/>
+            <ui:Label name="rate-label" text="毎秒 0 個" class="rate-label" style="color: rgb(255, 255, 255);"/>
+            <ui:Button name="onigiri-button" text="おにぎり" class="onigiri-button" style="background-color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="shop-pane" class="shop-pane">
+            <ui:Label name="shop-title" text="ショップ" class="shop-title" style="color: rgb(255, 255, 255);"/>
+            <ui:VisualElement name="shop-list" class="shop-list" style="color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
